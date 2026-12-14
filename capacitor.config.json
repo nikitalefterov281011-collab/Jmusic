@@ -1,0 +1,7 @@
+{
+  "appId": "com.myplayer.app",
+  "appName": "Моя музыка",
+  "webDir": "www",
+  "backgroundColor": "#151515",
+  "plugins": { "CapacitorHttp": { "enabled": true } }
+}
