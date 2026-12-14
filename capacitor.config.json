@@ -1,7 +1,11 @@
 {
   "appId": "com.myplayer.app",
-  "appName": "Моя музыка",
+  "appName": "Jmusic (Beta)",
   "webDir": "www",
   "backgroundColor": "#151515",
-  "plugins": { "CapacitorHttp": { "enabled": true } }
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
 }

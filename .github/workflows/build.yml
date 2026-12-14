@@ -20,11 +20,14 @@ jobs:
       - run: npm install
       - run: mkdir -p www && cp index.html www/index.html
       - run: npx cap add android
+      - run: cp -r res-overrides/. android/app/src/main/res/
+      - run: sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
+      - run: mkdir -p ~/.android && cp debug.keystore ~/.android/debug.keystore
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk JMusic.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.run_number }}
-          name: Моя музыка v${{ github.run_number }}
+          name: Jmusic Beta v${{ github.run_number }}
           files: JMusic.apk
