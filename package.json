@@ -1,0 +1,13 @@
+{
+  "name": "my-music-player",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@capacitor/android": "8.4.3",
+    "@capacitor/core": "8.4.3",
+    "@anuradev/capacitor-background-mode": "8.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.4.3"
+  }
+}
