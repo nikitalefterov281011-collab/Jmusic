@@ -22,7 +22,21 @@ jobs:
       - run: npx cap add android
       - run: cp -r res-overrides/. android/app/src/main/res/
       - run: sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
-      - run: mkdir -p ~/.android && cp debug.keystore ~/.android/debug.keystore
+      - name: Use fixed signing key
+        run: |
+          cat >> android/app/build.gradle <<'EOF'
+
+          android {
+              signingConfigs {
+                  debug {
+                      storeFile file("$rootDir/../debug.keystore")
+                      storePassword "android"
+                      keyAlias "androiddebugkey"
+                      keyPassword "android"
+                  }
+              }
+          }
+          EOF
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk JMusic.apk
